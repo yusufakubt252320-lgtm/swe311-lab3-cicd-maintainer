@@ -1,3 +1,4 @@
+
 let tasks = [];
 let nextId = 1;
 
@@ -21,6 +22,24 @@ function getTasks() {
   return tasks;
 }
 
+function filterTasksByPriority(priority) {
+  const validPriorities = ["high", "medium", "low"];
+
+  if (typeof priority !== "string") {
+    return [];
+  }
+
+  const normalizedPriority = priority.toLowerCase();
+
+  if (!validPriorities.includes(normalizedPriority)) {
+    return [];
+  }
+
+  return tasks.filter(
+    (task) => task.priority === normalizedPriority
+  );
+}
+
 function completeTask(id) {
   const task = tasks.find((item) => item.id === id);
 
@@ -42,6 +61,7 @@ function deleteTask(id) {
 module.exports = {
   addTask,
   getTasks,
+  filterTasksByPriority,
   completeTask,
   deleteTask
 };
